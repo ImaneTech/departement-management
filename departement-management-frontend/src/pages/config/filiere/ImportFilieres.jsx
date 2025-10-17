@@ -1,0 +1,203 @@
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
+import { FaFileExcel, FaUpload, FaFileDownload } from 'react-icons/fa';
+import * as XLSX from 'xlsx';
+
+import Toast from '../../../components/Toast';
+import PopupMessage from '../../../components/PopupMessage';
+
+const API_URL = process.env.REACT_APP_API_URL;
+
+const ImportFilieres = () => {
+  const navigate = useNavigate();
+  const [file, setFile] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [toast, setToast] = useState({ open: false, type: 'error', message: '' });
+  const [popup, setPopup] = useState({ open: false, type: 'success', message: '' });
+  const [error, setError] = useState('');
+
+  const handleFileChange = (e) => {
+    const selectedFile = e.target.files[0];
+    if (selectedFile) {
+      if (selectedFile.type === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" || 
+          selectedFile.type === "application/vnd.ms-excel") {
+        setFile(selectedFile);
+        setError('');
+      } else {
+        setToast({ open: true, type: 'error', message: "Veuillez sélectionner un fichier Excel valide (.xlsx ou .xls)" });
+      }
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!file) {
+      setToast({ open: true, type: 'error', message: "Veuillez sélectionner un fichier Excel à importer." });
+      return;
+    }
+
+    setLoading(true);
+    setError('');
+    try {
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: "array" });
+          const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+          const jsonData = XLSX.utils.sheet_to_json(worksheet);
+
+          const formattedData = jsonData.map((row) => ({
+            nom: row.nom || "",
+            cycle: row.cycle || "Licence",
+            etat: row.etat || "Active",
+            nombreSemestre: row.nombreSemestre || "",
+            capacite: row.capacite || "",
+            niveauAdmission: row.niveauAdmission || "",
+            dateCreation: row.dateCreation || "",
+            responsable: row.responsable || "",
+            departement: row.departement || "",
+            description: row.description || "",
+          }));
+
+          // Envoyer les données au serveur
+          const response = await fetch(`${API_URL}/filieres/import`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${localStorage.getItem('access_token')}`
+            },
+          
+            body: JSON.stringify(formattedData)
+          });
+          if (!response.ok) {
+            throw new Error('Erreur lors de l\'importation des filières');
+          }
+
+          setPopup({ open: true, type: 'success', message: 'Filières importées avec succès' });
+          setTimeout(() => {
+            navigate("/filiere");
+          }, 2000);
+        } catch (err) {
+          setError("Erreur lors de la lecture du fichier");
+          setToast({ open: true, type: 'error', message: "Erreur lors de la lecture du fichier" });
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    } catch (err) {
+      setError("Erreur lors de l'importation des filières");
+      setToast({ open: true, type: 'error', message: "Erreur lors de l'importation des filières" });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const downloadTemplate = () => {
+    const template = [
+      {
+        nom: "Exemple de filière",
+        cycle: "Licence",
+        etat: "Active",
+        nombreSemestre: "6",
+        capacite: "120",
+        niveauAdmission: "Bac",
+        dateCreation: "2024-01-01",
+        responsable: "Nom du responsable",
+        departement: "Nom du département",
+        description: "Description de la filière"
+      }
+    ];
+
+    const ws = XLSX.utils.json_to_sheet(template);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Template");
+    XLSX.writeFile(wb, "template_import_filieres.xlsx");
+  };
+
+  return (
+    <div className="min-h-screen flex">
+        <main className="flex-1 p-10 bg-gray-50">
+          {toast.open && (
+            <Toast
+              type={toast.type}
+              message={toast.message}
+              onClose={() => setToast({ ...toast, open: false })}
+            />
+          )}
+          {popup.open && (
+            <PopupMessage
+              type={popup.type}
+              message={popup.message}
+              onClose={() => setPopup({ ...popup, open: false })}
+              onOk={() => setPopup({ ...popup, open: false })}
+            />
+          )}
+          <div className="max-w-2xl mx-auto">
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="text-2xl font-bold text-gray-700">
+                Importer Liste des Filières
+              </h2>
+              <button
+                onClick={downloadTemplate}
+                className="text-blue-600 hover:text-blue-800 flex items-center gap-2"
+              >
+                <FaFileExcel /> Télécharger Template
+              </button>
+            </div>
+            
+            <div className="bg-white p-6 rounded-lg shadow-sm">
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                  <input
+                    type="file"
+                    id="file-upload"
+                    accept=".xls,.xlsx"
+                    onChange={handleFileChange}
+                    className="hidden"
+                  />
+                  <label
+                    htmlFor="file-upload"
+                    className="cursor-pointer flex flex-col items-center"
+                  >
+                    <FaFileExcel className="text-4xl text-green-600 mb-2" />
+                    <span className="text-gray-600">
+                      {file ? file.name : 'Cliquez pour sélectionner un fichier Excel'}
+                    </span>
+                    <span className="text-sm text-gray-500 mt-1">
+                      (.xls ou .xlsx)
+                    </span>
+                  </label>
+                </div>
+
+                {error && (
+                  <div className="text-red-600 text-sm">{error}</div>
+                )}
+
+                <div className="flex justify-end space-x-4">
+                  <button
+                    type="button"
+                    onClick={() => navigate('/filiere')}
+                    className="px-6 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
+                  >
+                    Annuler
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={!file || loading}
+                    className={`px-6 py-2 rounded-lg text-white flex items-center gap-2
+                      ${!file || loading ? 'bg-gray-400' : 'bg-green-600 hover:bg-green-700'}`}
+                  >
+                    <FaUpload />
+                    {loading ? 'Import en cours...' : 'Importer'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </main>
+      </div>
+  );
+};
+
+export default ImportFilieres;

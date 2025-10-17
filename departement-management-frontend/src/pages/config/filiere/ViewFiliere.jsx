@@ -1,0 +1,109 @@
+import React, { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { getFiliereById } from "../../../services/filiereService";
+import Toast from "../../../components/Toast";
+
+import {
+  FaArrowLeft,
+  FaBook,
+  FaGraduationCap,
+  FaUsers,
+  FaLevelUpAlt,
+  FaUserTie,
+  FaCalendarAlt,
+  FaCheckCircle,
+  FaListAlt,
+} from "react-icons/fa";
+
+const ViewFiliere = () => {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [filiere, setFiliere] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [toast, setToast] = useState({ open: false, type: "error", message: "" });
+
+  useEffect(() => {
+    const fetchFiliere = async () => {
+      try {
+        const data = await getFiliereById(id);
+        setFiliere(data);
+      } catch (err) {
+        setToast({
+          open: true,
+          type: "error",
+          message: "Erreur lors du chargement des données de la filière.",
+        });
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchFiliere();
+  }, [id]);
+
+  if (loading)
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <p className="text-gray-600 text-lg">Chargement en cours...</p>
+      </div>
+    );
+
+  if (!filiere)
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <p className="text-red-500 text-lg">Filière non trouvée.</p>
+      </div>
+    );
+
+  return (
+    <div className="min-h-screen bg-blue-50">
+      {toast.open && (
+        <Toast
+          type={toast.type}
+          message={toast.message}
+          onClose={() => setToast({ ...toast, open: false })}
+        />
+      )}
+
+      <div className="w-full bg-white shadow-md p-8 border border-blue-100">
+        <div className="flex items-center gap-4 mb-8">
+          <button
+            onClick={() => navigate("/filiere")}
+            className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-200 hover:bg-gray-300"
+          >
+            <FaArrowLeft className="w-5 h-5 text-gray-600" />
+          </button>
+          <h2 className="text-2xl font-semibold text-blue-700 flex items-center gap-2">
+            <FaBook className="text-blue-600" />
+            Détail de la Filière
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <InfoCard icon={<FaBook />} label="Intitulé" value={filiere.nom} />
+          <InfoCard icon={<FaGraduationCap />} label="Cycle" value={filiere.cycle} />
+          <InfoCard icon={<FaUsers />} label="Capacité" value={filiere.capacite} />
+          <InfoCard icon={<FaLevelUpAlt />} label="Niveau d'admission" value={filiere.niveauAdmission} />
+          <InfoCard icon={<FaUserTie />} label="Responsable" value={filiere.responsable} />
+          <InfoCard icon={<FaCalendarAlt />} label="Date de création" value={filiere.dateCreation && new Date(filiere.dateCreation).toLocaleDateString()} />
+          <InfoCard icon={<FaCheckCircle />} label="État" value={filiere.etat ? "Active" : "Inactive"} />
+          <InfoCard icon={<FaListAlt />} label="Nombre de semestres" value={filiere.nombreSemestre} />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ✅ InfoCard modifié : fond bleu clair + données sur une ligne
+const InfoCard = ({ icon, label, value }) => (
+  <div className="bg-blue-50 p-4 rounded-md border border-blue-100 flex items-center gap-3 shadow-sm">
+    <div className="text-blue-600 text-xl">
+      {icon}
+    </div>
+    <div className="text-gray-800 text-base font-medium">
+      <span className="text-blue-600 font-semibold">{label} :</span>{" "}
+      {value || <span className="italic text-gray-400">Non renseigné</span>}
+    </div>
+  </div>
+);
+
+export default ViewFiliere;
