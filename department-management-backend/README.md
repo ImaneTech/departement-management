@@ -2,8 +2,6 @@
 
 REST API for the University Department Management System, built with **Spring Boot 3.4** and **Java 21**.
 
-> The root [README](../README.md) covers the full project setup. This file focuses on the backend only.
-
 ---
 
 ## Tech Stack

@@ -2,8 +2,6 @@
 
 React SPA for the University Department Management System.
 
-> The root [README](../README.md) covers the full project setup. This file focuses on the frontend only.
-
 ---
 
 ## Tech Stack

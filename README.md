@@ -1,54 +1,52 @@
-# 🏛️ University Department Management System
+# University Department Management System
 
-A full-stack web application for managing university department operations — built with **React** (frontend) and **Spring Boot** (backend).
+A full-stack web application for managing university department operations, built with **React** (frontend) and **Spring Boot** (backend).
 
-> 🎥 **Demo Video:** [Department Management System — Full Walkthrough](https://youtu.be/iTmND97KRJU)
->
-> 🌐 **Live Demo:** [https://departement-management.vercel.app](https://departement-management.vercel.app)
+**Demo Video:** [Department Management System — Full Walkthrough](https://youtu.be/iTmND97KRJU)
 
 ---
 
-## 📸 Features
+## Features
 
-### 🔐 Authentication & Access Control
+### Authentication & Access Control
 - JWT-based authentication with refresh token support
 - Email verification on registration
 - Password reset via email link
 - Role-based route protection
 
-### 📊 Dashboard
+### Dashboard
 - Overview of departments, filieres, teachers, and upcoming meetings
 - Recent activity feed
 
-### 👩‍🏫 Teacher Management (Enseignants)
+### Teacher Management (Enseignants)
 - Add, edit, view, and delete teachers
 - Bulk import via Excel
 
-### 📚 Filière & Module Management
+### Filiere & Module Management
 - Full CRUD for academic programs (filieres) and their modules
 - Bulk import via Excel
 
-### ⏱️ Teaching Load Management (Charge Horaire)
+### Teaching Load Management (Charge Horaire)
 - Assign teaching loads to teachers per module
 - Generate PDF/Word reports
 
-### 📦 Supply Orders (Commandes)
+### Supply Orders (Commandes)
 - Create, track, and manage department supply orders
 - Order status workflow
 
-### 📅 Meetings (Réunions)
+### Meetings (Reunions)
 - Schedule and manage department meetings
 - Upload meeting minutes (PV) as PDF
 - Send email invitations to participants
 - Separate views for internal and external meetings
 
-### ⚙️ User Settings
+### User Settings
 - Profile management
 - Password change
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Layer       | Technology                              |
 |-------------|------------------------------------------|
@@ -62,7 +60,7 @@ A full-stack web application for managing university department operations — b
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -70,8 +68,6 @@ A full-stack web application for managing university department operations — b
 - **Java** 21+
 - **PostgreSQL** 14+
 - **Maven** 3.9+
-
----
 
 ### Frontend Setup
 
@@ -88,8 +84,6 @@ cp .env.example .env
 # Start the development server
 npm start
 ```
-
----
 
 ### Backend Setup
 
@@ -112,27 +106,25 @@ cp .env.example .env
 ### Environment Variables
 
 #### Frontend (`.env`)
+
 | Variable            | Description                        |
 |---------------------|------------------------------------|
 | `REACT_APP_API_URL` | Backend API base URL               |
 
 #### Backend (`.env`)
+
 | Variable                | Description                            |
 |-------------------------|----------------------------------------|
-| `PGHOST`                | PostgreSQL host (production)           |
-| `PGPORT`                | PostgreSQL port                        |
-| `PGDATABASE`            | Database name                          |
-| `PGUSER`                | Database user                          |
-| `PGPASSWORD`            | Database password                      |
+| `DB_PASSWORD`           | PostgreSQL password                    |
 | `APPLICATION_JWT_SECRET`| 256-bit hex secret for JWT signing     |
 | `MAIL_USERNAME`         | Gmail address for sending emails       |
 | `MAIL_PASSWORD`         | Gmail App Password                     |
 
-> ⚠️ Never commit your `.env` files. Both are listed in `.gitignore`.
+> Never commit your `.env` files. Both are listed in `.gitignore`.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 departement-management/
@@ -144,7 +136,7 @@ departement-management/
 │   │   │   ├── Auth/
 │   │   │   ├── ChargeHoraire/
 │   │   │   ├── Commande/
-│   │   │   ├── config/                # Filière / Module / Enseignant
+│   │   │   ├── config/                # Filiere / Module / Enseignant
 │   │   │   ├── Reunion/
 │   │   │   └── settings/
 │   │   └── services/                  # API service layer
@@ -163,7 +155,7 @@ departement-management/
 
 ---
 
-## 🔒 Security Notes
+## Security
 
 - Passwords are hashed with **BCrypt**
 - JWT tokens are stateless and stored in `localStorage`
@@ -174,12 +166,12 @@ departement-management/
 
 ---
 
-## 📄 License
+## License
 
 This project is for educational and portfolio purposes.
 
 ---
 
-## 👤 Author
+## Author
 
-Built by **Emma** — Computer Science student at FST Beni Mellal, Université Sultan Moulay Slimane.
+**Emma** — Computer Science student, FST Beni Mellal, Universite Sultan Moulay Slimane.
