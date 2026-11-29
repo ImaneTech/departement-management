@@ -28,7 +28,6 @@ export default function OrderForm() {
     setLoading(true);
     try {
       const data = await fetchOrderById(id);
-      console.log("Données reçues:", data);
       
       setOrderData({
         date: data.date ? data.date.split("T")[0] : "",
@@ -101,7 +100,6 @@ export default function OrderForm() {
 
       if (id) {
         const response = await updateOrder(id, payload);
-        console.log("Réponse de mise à jour:", response);
         setToast({
           open: true,
           type: 'success',

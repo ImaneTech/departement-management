@@ -71,26 +71,20 @@ const ReunionsPage = () => {
   useEffect(() => {
     if (location.state && location.state.pvCreated) {
       const { reunionId } = location.state;
-      console.log("PV Created for reunion:", reunionId);
       
       setMeetings(prevMeetings => {
         const updatedMeetings = prevMeetings.map(meeting => {
           if (meeting.id === reunionId) {
-            console.log("Updating meeting:", meeting.id);
             return { ...meeting, pvAvailable: true };
           }
           return meeting;
         });
-        console.log("Updated meetings:", updatedMeetings);
         return updatedMeetings;
       });
 
       window.history.replaceState({}, document.title);
     }
   }, [location.state]);
-  useEffect(() => {
-    console.log("Meetings updated:", meetings);
-  }, [meetings]);
 
   const handleStatusChange = async (id, newStatus) => {
     try {

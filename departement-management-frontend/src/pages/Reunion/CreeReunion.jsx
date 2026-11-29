@@ -102,7 +102,6 @@ const CreateMeetingForm = () => {
   };
 
   const handleSubmitClick = () => {
-    console.log("Submit clicked");
     if (!formData.subject || !formData.date || !formData.time || !formData.location) {
       setToast({ open: true, type: 'error', message: 'Veuillez remplir tous les champs obligatoires.' });
       return;
@@ -111,14 +110,12 @@ const CreateMeetingForm = () => {
   };
 
   const confirmSubmit = () => {
-    console.log("Confirm submit");
     setConfirmPopup({ open: false });
     handleSubmit(new Event('submit'));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Form submitted", formData);
 
     const payload = {
       sujet: formData.subject,

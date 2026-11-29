@@ -21,7 +21,6 @@ export const fetchUpcomingMeetings = async () => {
     }
 
     const data = await response.json();
-    console.log('Réponse du serveur (fetch):', data);
     return data;
   } catch (error) {
     console.error('Erreur lors de la récupération des réunions:', error);
@@ -52,7 +51,6 @@ export const fetchDashboardCounts = async () => {
     }
 
     const data = await response.json();
-    console.log('Données des cartes (fetch):', data);
     return data;
   } catch (error) {
     console.error('Erreur lors de la récupération des données du tableau de bord:', error);

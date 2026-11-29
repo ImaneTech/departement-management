@@ -21,7 +21,6 @@ export const fetchRecentActivities = async () => {
     }
 
     const data = await response.json();
-    console.log('Activités récentes (fetch):', data);
     return data;
   } catch (error) {
     console.error('Erreur lors de la récupération des activités récentes:', error);

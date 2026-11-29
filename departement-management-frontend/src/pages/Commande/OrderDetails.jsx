@@ -17,7 +17,6 @@ export default function OrderDetails() {
     setLoading(true);
     fetchOrderById(id)
       .then((data) => {
-        console.log("Données de la commande:", data);
         setOrder(data);
       })
       .catch((error) => {

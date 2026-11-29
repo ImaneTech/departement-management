@@ -57,8 +57,6 @@ export default function DepartmentSelection({ initialData, onNext }) {
       departement: { id: selectedDepartment.value },
     };
 
-    console.log("Payload envoyé au backend :", payload);
-
     try {
       setIsLoading(true);
       await onNext(payload);

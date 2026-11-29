@@ -89,8 +89,6 @@ const ImportModules = () => {
             };
           });
 
-          console.log('Données formatées avant envoi :', formattedData);
-
           const validData = formattedData.filter(
             (module) => module.intitule && module.filiere.nom
           );

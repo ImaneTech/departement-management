@@ -189,8 +189,6 @@ const CreePV = () => {
         },
       });
 
-      console.log("Status de la réponse :", res.status); 
-
       if (!res.ok) throw new Error("Erreur lors du téléchargement");
 
       const blob = await res.blob();

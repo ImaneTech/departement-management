@@ -146,9 +146,6 @@ function App() {
           <Route path="/DetailReunion/:id" element={<ListeReunions />} />
           <Route path="/PV/:id" element={<CreePV />} />
           <Route path="/AddReunion" element={<ReunionADD />} />
-
-             <Route path="/PV/:id" element={<CreePV />} />
-              <Route path="/AddReunion" element={<ReunionADD />} />
           <Route path="/ListePV" element={<ListePVPage />} />
 
 

@@ -21,7 +21,6 @@ const fetchWithRetry = async (url, options = {}, retries = 3) => {
     return await handleResponse(response);
   } catch (error) {
     if (retries > 0 && error.message.includes('Failed to fetch')) {
-      console.log(`Nouvelle tentative... ${retries} tentatives restantes`);
       await new Promise(resolve => setTimeout(resolve, 1000)); // Attendre 1 seconde avant de réessayer
       return fetchWithRetry(url, options, retries - 1);
     }

@@ -104,10 +104,7 @@ export async function createOrder(orderDTO) {
 // Update order
 export async function updateOrder(id, orderDTO) {
   try {
-    console.log("Envoi de la mise à jour:", JSON.stringify(orderDTO, null, 2));
-    
     const headers = getAuthHeaders();
-    console.log("Headers d'authentification:", headers);
     
     const res = await fetch(`${API_BASE}/${encodeURIComponent(id)}`, {
       method: "PATCH",
@@ -128,7 +125,6 @@ export async function updateOrder(id, orderDTO) {
     }
 
     const responseText = await res.text();
-    console.log("Réponse du serveur:", responseText);
     
     return { message: responseText };
   } catch (error) {
