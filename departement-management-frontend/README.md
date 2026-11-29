@@ -1,70 +1,86 @@
-# Getting Started with Create React App
+# Department Management — Frontend
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+React SPA for the University Department Management System.
 
-## Available Scripts
+> The root [README](../README.md) covers the full project setup. This file focuses on the frontend only.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **React 19** (Create React App)
+- **React Router v7**
+- **Tailwind CSS 3**
+- **Radix UI** + **MUI** component libraries
+- **Axios / Fetch** API layer
+- **Lucide** & **React Icons**
+- **xlsx** — Excel import/export in the browser
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Project Structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+src/
+├── components/       # Reusable UI (modals, toasts, tables)
+│   ├── ui/            # Radix-based primitives (button, card, select, ...)
+│   └── tables/        # Data table components (Enseignant, Filiere, Module, ...)
+├── layouts/           # Header, Footer, main layout, navigation config
+├── pages/             # Route-level components
+│   ├── Auth/          # Login, register, verify, password reset
+│   ├── config/        # Filière / Module / Enseignant management
+│   ├── ChargeHoraire/ # Teaching loads, assignments, reports
+│   ├── Commande/      # Supply orders
+│   ├── Reunion/        # Meetings and minutes (PV)
+│   └── settings/       # Profile, logout
+├── services/          # Centralized API calls (auth, filiere, module, ...)
+└── lib/               # Utilities
+```
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Running Locally
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+# 1. Install dependencies
+npm install
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+# 2. Configure the backend URL
+cp .env.example .env
+# Set REACT_APP_API_URL=http://localhost:8080/api
 
-### `npm run eject`
+# 3. Start the dev server
+npm start
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+The app runs on `http://localhost:3000`.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+> The backend must be running first — see [backend README](../department-management-backend/README.md).
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Environment Variables
 
-## Learn More
+| Variable            | Description                          |
+|---------------------|--------------------------------------|
+| `REACT_APP_API_URL` | Base URL of the backend REST API     |
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+---
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Build
 
-### Code Splitting
+```bash
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Outputs an optimized production bundle to `build/`, deployable to any static host (Vercel, Netlify, etc.).
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Key Features
 
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Multi-step registration flow (personal info → password → department)
+- JWT stored in `localStorage`, sent via `Authorization` header
+- Protected routes via a route guard in `App.js`
+- Excel bulk import for filieres, modules, and teachers
+- French/English UI text for the university context (FST Beni Mellal)
