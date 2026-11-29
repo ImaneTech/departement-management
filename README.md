@@ -169,9 +169,3 @@ departement-management/
 ## License
 
 This project is for educational and portfolio purposes.
-
----
-
-## Author
-
-**Emma** — Computer Science student, FST Beni Mellal, Universite Sultan Moulay Slimane.
