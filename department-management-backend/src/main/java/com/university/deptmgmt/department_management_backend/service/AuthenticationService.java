@@ -53,12 +53,6 @@ public class AuthenticationService {
         this.departementRepository = departementRepository;
     }
     public AuthenticationResponse register(CreateUserRequest request) {
-        System.out.println("Requête reçue :");
-        System.out.println("Nom : " + request.getFirstName());
-        System.out.println("Prénom : " + request.getLastName());
-        System.out.println("Email : " + request.getEmail());
-        System.out.println("Mot de passe : " + request.getPassword());
-        System.out.println("ID du département reçu : " + request.getDepartementId());
 
         // 1. Vérifie si le département est fourni
         if (request.getDepartementId() == null) {
@@ -214,7 +208,6 @@ public class AuthenticationService {
                         "Si vous n'avez pas initié cette demande, vous pouvez ignorer cet e-mail en toute sécurité.\n\n" +
                         "Cordialement,\n" 
         );
-        System.out.println("Code d'envoi email exécuté");
         mailSender.send(message);
     }
 
@@ -228,7 +221,6 @@ public class AuthenticationService {
         message.setText( "Vous avez demandé à réinitialiser votre mot de passe. Veuillez cliquer sur le lien ci-dessous pour procéder à la réinitialisation :\n\n" + resetUrl +
                 "\n\n⚠️ Ce lien est valable pendant 1 heure. Passé ce délai, vous devrez effectuer une nouvelle demande.\n\n" +
                 "Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet e-mail en toute sécurité.");
-        System.out.println("Code d'envoi email exécuté");
         mailSender.send(message);
     }
 

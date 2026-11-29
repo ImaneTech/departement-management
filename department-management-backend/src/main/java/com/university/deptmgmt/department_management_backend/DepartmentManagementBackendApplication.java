@@ -10,7 +10,6 @@ public class DepartmentManagementBackendApplication {
 	{
 		Dotenv dotenv = Dotenv.load();
 		SpringApplication.run(DepartmentManagementBackendApplication.class, args);
-		System.out.println("FIN!");
 
 	}
 

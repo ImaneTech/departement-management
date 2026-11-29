@@ -47,7 +47,6 @@ public class UserService {
                 .orElseThrow(() -> new RuntimeException("Department not found"));
 
         // Debug output to check if departement is found
-        System.out.println("Departement found: " + departement.getName() + " (ID: " + departement.getId() + ")");
 
         User user = new User();
         user.setFirstName(dto.getFirstName());

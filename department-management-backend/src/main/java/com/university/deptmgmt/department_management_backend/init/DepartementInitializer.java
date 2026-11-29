@@ -31,7 +31,6 @@ public class DepartementInitializer implements CommandLineRunner {
             );
 
             departementRepository.saveAll(departements);
-            System.out.println("Départements insérés avec succès.");
         }
     }
 }

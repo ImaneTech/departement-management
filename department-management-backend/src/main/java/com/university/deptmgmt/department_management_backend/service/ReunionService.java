@@ -317,7 +317,6 @@ public class ReunionService {
 
             try {
                 emailService.envoyerInvitation(enseignants, "📩 Invitation à une réunion : " + dto.getSujet(), message);
-                System.out.println("Email envoyé avec succès.");
             } catch (Exception e) {
                 System.err.println("Erreur lors de l'envoi des emails: " + e.getMessage());
             }

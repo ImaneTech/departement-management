@@ -3,6 +3,8 @@ package com.university.deptmgmt.department_management_backend.controller;
 import com.university.deptmgmt.department_management_backend.service.EnseignantService;
 import com.university.deptmgmt.department_management_backend.service.FiliereService;
 import com.university.deptmgmt.department_management_backend.service.ModuleService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -13,6 +15,8 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/upload")
 public class UploadController {
+
+    private static final Logger log = LoggerFactory.getLogger(UploadController.class);
 
     private final FiliereService filiereService;
     private final ModuleService moduleService;
@@ -30,7 +34,7 @@ public class UploadController {
             filiereService.saveFromExcel(file);
             return ResponseEntity.ok("Filière importée avec succès");
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Échec de l'importation de la filière", e);
             return ResponseEntity.status(500).body("Échec de l'importation de la filière");
         }
     }
@@ -41,7 +45,7 @@ public class UploadController {
             moduleService.saveFromExcel(file);
             return ResponseEntity.ok("Module importé avec succès");
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Échec de l'importation du module", e);
             return ResponseEntity.status(500).body("Échec de l'importation du module");
         }
     }
@@ -52,7 +56,7 @@ public class UploadController {
             enseignantService.saveFromExcel(file);
             return ResponseEntity.ok("Enseignant importé avec succès");
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Échec de l'importation de l'enseignant", e);
             return ResponseEntity.status(500).body("Échec de l'importation de l'enseignant");
         }
     }

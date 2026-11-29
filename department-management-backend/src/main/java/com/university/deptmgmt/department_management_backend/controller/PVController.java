@@ -1,5 +1,7 @@
 package com.university.deptmgmt.department_management_backend.controller;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.university.deptmgmt.department_management_backend.model.PV;
 import com.university.deptmgmt.department_management_backend.service.PVService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +27,8 @@ import java.util.Optional;
 @RequestMapping("/pv")
 
 public class PVController {
+    private static final Logger log = LoggerFactory.getLogger(PVController.class);
+
     @Autowired
     private PVService pvService;
     @PostMapping
@@ -74,7 +78,7 @@ public class PVController {
                     .headers(headers)
                     .body(pdfBytes);
         } catch (Exception e) {
-            e.printStackTrace();
+            log.error("Erreur lors de la génération du fichier PDF", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Erreur lors de la génération du fichier PDF.".getBytes());
         }
     }
@@ -98,8 +102,8 @@ public class PVController {
                         .headers(headers)
                         .body(wordBytes);
             } catch (Exception e) {
-                e.printStackTrace(); 
-                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Erreur lors de la génération du fichier PDF.".getBytes());
+                log.error("Erreur lors de la génération du fichier Word", e);
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Erreur lors de la génération du fichier Word.".getBytes());
             }
 
         }
